@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'page4_pbb_page.dart';
 
 void main() => runApp(const MyApp());
 
@@ -64,6 +65,26 @@ class _LayananKelilingPageState extends State<LayananKelilingPage> {
                     itemCount: items.length,
                     itemBuilder: (_, i) => _buildJadwalCard(items[i]),
                   ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const PbbPage()),
+                  );
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: primaryBlue,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                ),
+                child: const Text('Lihat NOP', style: TextStyle(color: Colors.white, fontSize: 15)),
+              ),
+            ),
           ),
         ],
       ),

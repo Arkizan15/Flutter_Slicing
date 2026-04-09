@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-
-void main() {
-  runApp(const MyApp());
-}
+import './layanan_keliling_page.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -110,7 +107,12 @@ class HomePage extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: InkWell(
-        onTap: () {},
+       onTap: () {
+  Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => const LayananKelilingPage()),
+  );
+},
         borderRadius: BorderRadius.circular(12),
         child: Container(
           width: double.infinity,
