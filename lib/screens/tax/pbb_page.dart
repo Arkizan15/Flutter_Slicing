@@ -78,7 +78,7 @@ class _PbbPageState extends State<PbbPage> {
                   'assets/images/ic_pbb_empty.png',
                   width: 80,
                   height: 80,
-                  errorBuilder: (_, __, ___) => Container(
+                  errorBuilder: (context, error, stackTrace) => Container(
                     width: 80,
                     height: 80,
                     decoration: BoxDecoration(

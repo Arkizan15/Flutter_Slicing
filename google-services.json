@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "118882892496",
+    "project_id": "lapak-bantul-48868",
+    "storage_bucket": "lapak-bantul-48868.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:118882892496:android:9a25102113b4346dc37cd5",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFnw8KChj7-tCUII_jSrQbWC7AmgaPyQg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

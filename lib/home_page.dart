@@ -1,18 +1,7 @@
 import 'package:flutter/material.dart';
-import './layanan_keliling_page.dart';
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'LaPak Bantul',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF003466)), useMaterial3: true),
-      home: const HomePage(),
-    );
-  }
-}
+import 'screens/tax/layanan_keliling_page.dart';
+import 'screens/tax/home_page2.dart';
+import 'screens/tax/pbb_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -24,6 +13,8 @@ class HomePage extends StatelessWidget {
     {'label': 'BPHTB', 'icon': Icons.home_work},
     {'label': 'Reklame', 'icon': Icons.campaign},
     {'label': 'Pajak Lainnya', 'icon': Icons.account_balance},
+    //aku ingin agar ada menu button yang mengarah ke file home_page2.dart
+
   ];
 
   @override
@@ -35,7 +26,7 @@ class HomePage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildHeader(),
-            _buildMenuGrid(),
+            _buildMenuGrid(context),
             _buildLayananKelilingBanner(context),
             _buildInformasiPajak(),
           ],
@@ -60,17 +51,13 @@ class HomePage extends StatelessWidget {
               Text('Pusat layanan pajak terpadu', style: TextStyle(color: Colors.white70, fontSize: 13)),
             ],
           ),
-          Container(
-            width: 52, height: 52,
-            decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white),
-            child: const Icon(Icons.shield, color: primaryBlue, size: 30),
-          ),
+          Image.asset('assets/images/icon.png'),
         ],
       ),
     );
   }
 
-  Widget _buildMenuGrid() {
+  Widget _buildMenuGrid(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: GridView.count(
@@ -80,14 +67,26 @@ class HomePage extends StatelessWidget {
         childAspectRatio: 1.1,
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        children: menuItems.map((item) => _buildMenuCard(item['label'], item['icon'])).toList(),
+        children: menuItems.map((item) => _buildMenuCard(context, item['label'], item['icon'])).toList(),
       ),
     );
   }
 
-  Widget _buildMenuCard(String label, IconData icon) {
+  Widget _buildMenuCard(BuildContext context, String label, IconData icon) {
     return InkWell(
-      onTap: () {},
+      onTap: () {
+        if (label == 'PBB') {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const PbbPage()),
+          );
+        } else if (label == 'Pajak Lainnya') {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const HomePage2()),
+          );
+        }
+      },
       borderRadius: BorderRadius.circular(12),
       child: Container(
         decoration: BoxDecoration(color: cardBg, borderRadius: BorderRadius.circular(12)),
