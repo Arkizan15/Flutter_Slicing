@@ -39,10 +39,11 @@ dependencies:
   # Firebase
   firebase_core: ^4.9.0
   firebase_auth: ^6.5.1
-  google_sign_in: ^7.2.0
+  google_sign_in: ^6.2.1
   provider: ^6.1.5+1
   cloud_firestore: ^6.4.1
   font_awesome_flutter: ^11.0.0
+  flutter_dotenv: ^5.1.0
 
 dev_dependencies:
   flutter_test:
@@ -66,6 +67,7 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
+    - .env
     - assets/icon_pajak.png
     - assets/images/avatar.png
     - assets/images/icon.png

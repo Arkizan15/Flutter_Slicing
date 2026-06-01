@@ -45,7 +45,7 @@ class _LoginPageState extends State<LoginPage> {
         _passwordController.text,
       );
 
-      if (response.isSuccess) {
+      if (response.isSuccess == true) {
         if (mounted) {
           Navigator.pushReplacement(
             context,
@@ -76,7 +76,7 @@ class _LoginPageState extends State<LoginPage> {
 
     try {
       final response = await _authService.signInWithGoogle();
-      if (response.isSuccess) {
+      if (response?.isSuccess == true) {
         if (mounted) {
           Navigator.pushReplacement(
             context,
@@ -85,7 +85,7 @@ class _LoginPageState extends State<LoginPage> {
         }
       } else {
         setState(() {
-          _errorMessage = response.error ?? 'Google sign in gagal';
+          _errorMessage = response?.error ?? 'Google sign in gagal';
         });
       }
     } catch (e) {

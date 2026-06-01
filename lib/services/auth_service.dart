@@ -1,69 +1,85 @@
+import 'package:flutter/foundation.dart';
+
+import '../core/service_locator.dart';
+import '../domain/repositories/auth_repository.dart';
 import '../models/auth_response.dart';
 import '../models/user_model.dart';
-import 'api_service.dart';
-import 'firebase_auth_service.dart';
 
+/// Wrapper service untuk AuthRepository
+/// Menyediakan interface yang sama dengan kode lama untuk backward compatibility
+/// 
+/// Gunakan: `final authService = AuthService();`
+/// 
+/// Contoh:
+/// ```dart
+/// final response = await authService.login('test@example.com', 'password');
+/// if (response.isSuccess) {
+///   // Success
+/// }
+/// ```
 class AuthService {
   static final AuthService _instance = AuthService._internal();
+  late final AuthRepository _repository;
+
   factory AuthService() => _instance;
-  AuthService._internal();
 
-  FirebaseAuthService? _firebaseService;
-  FirebaseAuthService get _fb => _firebaseService ??= FirebaseAuthService();
+  AuthService._internal() {
+    _repository = ServiceLocator.authRepository;
+  }
 
-  // Login: prefer Firebase, fallback to Reqres. Also attempt to sync both.
+  /// Login dengan email dan password
+  /// - Coba Firebase terlebih dahulu
+  /// - Jika gagal, fallback ke Reqres API
+  /// - Sinkronisasi ke Reqres di background (optional)
   Future<AuthResponse> login(String email, String password) async {
-    try {
-      final fbResp = await _fb.signInWithEmailAndPassword(email, password);
-      if (fbResp.isSuccess) {
-        // Sync to Reqres in background
-        ApiService.login(email, password).then((_) {}, onError: (_) {});
-        return fbResp;
-      }
-    } catch (_) {}
-    return await ApiService.login(email, password);
+    return await _repository.signInWithEmailAndPassword(email, password);
   }
 
-  // Register: try Firebase then Reqres to keep both in sync
+  /// Registrasi dengan email dan password
+  /// - Coba Firebase terlebih dahulu
+  /// - Jika gagal, fallback ke Reqres API
   Future<AuthResponse> register(String email, String password) async {
-    final fbResp = await _fb.registerWithEmailAndPassword(email, password);
-    try {
-      final reqResp = await ApiService.register(email, password);
-      return fbResp.isSuccess ? fbResp : reqResp;
-    } catch (_) {
-      return fbResp;
-    }
+    return await _repository.signUpWithEmailAndPassword(email, password);
   }
 
-  // Google Sign-In via Firebase
-  Future<AuthResponse> signInWithGoogle() async {
-    return await _fb.signInWithGoogle();
+  /// Google Sign-In (mobile only, returns null on web)
+  /// Otomatis akan menyimpan user ke Firestore jika tersedia
+  Future<AuthResponse?> signInWithGoogle() async {
+    return await _repository.signInWithGoogle();
   }
 
-  // Reset password via Firebase
+  /// Reset password via Firebase
   Future<AuthResponse> resetPassword(String email) async {
-    return await _fb.resetPassword(email);
+    return await _repository.resetPassword(email);
   }
 
-  // Sign out from Firebase (and Google)
+  /// Sign out dari semua providers (Firebase + Google)
   Future<void> signOut() async {
-    if (_firebaseService != null) await _firebaseService!.signOut();
+    await _repository.signOut();
   }
 
-  // Get current user model preferring Firebase
+  /// Get current user model dari Firestore
+  /// Priority: Firestore > Reqres API
   Future<UserModel?> getCurrentUserModel() async {
-    final fbUser = _fb.currentUser;
-    if (fbUser != null) {
-      return await _fb.getUserFromDB(fbUser.uid);
-    }
-    try {
-      final data = await ApiService.getUser(1);
-      return UserModel.fromJson(data);
-    } catch (_) {
-      return null;
-    }
+    return await _repository.getCurrentUserModel();
   }
 
-  // Expose Firebase auth state stream
-  Stream<dynamic>? get authStateChanges => _fb.authStateChanges;
+  /// Listen to auth state changes
+  /// Stream akan emit UserModel ketika user login/logout
+  Stream<UserModel?> get authStateChanges => _repository.authStateChanges;
+
+  /// Get current user model dari cache (synchronous)
+  UserModel? get currentUser => _repository.currentUser;
+
+  /// Debug info
+  String get debugInfo {
+    if (kDebugMode) {
+      return '''
+AuthService Debug Info:
+- Repository: ${_repository.runtimeType}
+- Current User: ${_repository.currentUser}
+''';
+    }
+    return 'AuthService';
+  }
 }

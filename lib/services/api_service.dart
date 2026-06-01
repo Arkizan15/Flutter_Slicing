@@ -13,7 +13,8 @@ class ApiService {
   }
 
   // GET request - Get list of users
-  static Future<List<dynamic>> getUsers({int page = 1}) async {
+  static Future<List<dynamic>> getUsers({int page = 1})
+   async {
     final response = await http.get(
       Uri.parse('$baseUrl/users?page=$page'),
       headers: _getHeaders(),

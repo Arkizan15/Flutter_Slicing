@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "118882892496",
+    "project_id": "lapak-bantul-48868",
+    "storage_bucket": "lapak-bantul-48868.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:118882892496:android:9a25102113b4346dc37cd5",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "118882892496-rkmru2tumoa7iv0iedvhkoi3fbsonnv7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.flutter_application_1",
+            "certificate_hash": "e03905bd95c816337e9857e946549485da6df91d"
+          }
+        },
+        {
+          "client_id": "118882892496-mlfnnka3b9260m2vs5vo318mrssug5sa.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFnw8KChj7-tCUII_jSrQbWC7AmgaPyQg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "118882892496-mlfnnka3b9260m2vs5vo318mrssug5sa.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "118882892496-119jump33ppa12b6svrullmkgvjjqblk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.flutterApplication1"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
